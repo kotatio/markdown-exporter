@@ -6,7 +6,7 @@ Extension Chrome qui exporte n'importe quelle page web en Markdown propre, avec 
 
 ## Ce qu'elle fait
 
-Un clic sur l'icône, puis **Exporter en .md** : la page est nettoyée (menus, publicités et scripts en moins), convertie en Markdown et téléchargée en fichier `.md`, avec en tête son titre, son adresse et sa date.
+Un clic sur l'icône, puis **Exporter en .md** : la page est nettoyée (menus, publicités et scripts en moins), convertie en Markdown et téléchargée en fichier `.md`, avec en tête son titre, son adresse et sa date de publication quand elle existe.
 
 ## Installer
 
