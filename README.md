@@ -1,25 +1,55 @@
 # Markdown Exporter
 
-Extension Chrome qui exporte n'importe quelle page web en Markdown propre, avec ses métadonnées. Pratique pour garder une page, la verser dans tes notes ou la donner à une IA.
+**A Chrome extension that saves any web page as a clean Markdown file, with its metadata.**
 
-*A Chrome extension that exports any web page as clean Markdown with metadata. Interface in French.*
+Keep an article, drop it into your notes (Obsidian, Notion, a Git repository), or hand it to an AI without the menus, ads and pop-ups around it. One click, one `.md` file.
 
-## Ce qu'elle fait
+<img src="docs/popup.png" width="300" alt="The extension popup">
 
-Un clic sur l'icône, puis **Exporter en .md** : la page est nettoyée (menus, publicités et scripts en moins), convertie en Markdown et téléchargée en fichier `.md`, avec en tête son titre, son adresse et sa date de publication quand elle existe.
+> The interface is in French.
 
-## Installer
+## What you get
 
-1. Télécharge ce dépôt (bouton *Code*, puis *Download ZIP*) et décompresse-le.
-2. Ouvre `chrome://extensions` et active le **mode développeur**.
-3. Clique sur **Charger l'extension non empaquetée** et choisis le dossier.
+Click the icon, then **Exporter en .md**. The page is cleaned up, converted to Markdown and downloaded, with a YAML header:
 
-Fonctionne aussi dans les navigateurs basés sur Chromium (Dia, Arc, Brave, Edge).
+```markdown
+---
+title: "Page title"
+author: "Author, when the page says so"
+date: "Publication date, when the page says so"
+source: https://example.com/article
+exported: 2026-12-30
+site: "Site name"
+---
 
-## Tes données
+# Page title
 
-La conversion se fait entièrement dans ton navigateur. Rien n'est envoyé nulle part. L'extension ne lit que l'onglet sur lequel tu cliques.
+*Author | Date | Site name*
 
-## Licence
+The article, in Markdown: headings, lists, links, images, tables and code blocks.
+```
 
-MIT. Fait par [Johan Bocquet](https://johanbocquet.com), avec Claude. La conversion HTML vers Markdown repose sur [Turndown](https://github.com/mixmark-io/turndown) (MIT, Dom Christie), inclus dans `turndown.js`.
+What gets removed: scripts, navigation, headers and footers, sidebars, related articles, comments, share buttons, newsletter boxes, ads and pop-ups. Links lose their `javascript:` targets, and empty links are dropped.
+
+## Install
+
+Markdown Exporter is not on the Chrome Web Store. Install it in developer mode:
+
+1. Download this repository (*Code* → *Download ZIP*) and unzip it.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Click **Load unpacked** and select the unzipped folder.
+
+Works in Chromium-based browsers: Chrome, Dia, Arc, Brave, Edge.
+
+## Privacy
+
+The conversion runs entirely in your browser. Nothing is sent anywhere. The extension only reads the tab you click on, and only when you click.
+
+| Permission | Why |
+|---|---|
+| `activeTab`, `scripting` | Read the current page when you click Export |
+| `downloads` | Save the `.md` file |
+
+## Credits and license
+
+[MIT](LICENSE). Built by [Johan Bocquet](https://johanbocquet.com) with Claude. HTML to Markdown conversion by [Turndown](https://github.com/mixmark-io/turndown) (MIT, Dom Christie), bundled as `turndown.js`.
